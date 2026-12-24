@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bg0rtb8s4rju6"]
+
+[ext_resource type="Texture2D" uid="uid://cwvv577duhgay" path="res://LEVEL 1.png" id="1_j26ur"]
+[ext_resource type="PackedScene" uid="uid://cywo4wvin8vra" path="res://things/camera_bounds.tscn" id="2_nkcxm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j26ur"]
+size = Vector2(1834.8497, 157.23596)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hh2m5"]
+size = Vector2(1834.8497, 157.23596)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kuytf"]
+size = Vector2(165.77087, 543.7244)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kxnal"]
+size = Vector2(165.77087, 543.7244)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81xib"]
+size = Vector2(165.77087, 460.30542)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhh5x"]
+size = Vector2(165.77087, 468.10718)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_idpv6"]
+radius = 109.19379
+height = 266.44104
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_on558"]
+radius = 62.77289
+height = 210.0946
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3t07l"]
+radius = 84.58093
+height = 237.68182
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x5dtk"]
+radius = 95.15363
+height = 628.3734
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rpf03"]
+radius = 91.153564
+height = 285.65637
+
+[node name="level1" type="Node2D" unique_id=1015539139]
+scale = Vector2(0.8354906, 0.83314264)
+
+[node name="Level1" type="Sprite2D" parent="." unique_id=1981249039]
+scale = Vector2(1.0000001, 1)
+texture = ExtResource("1_j26ur")
+
+[node name="camera_bounds" parent="." unique_id=1785067905 instance=ExtResource("2_nkcxm")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1271243167]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1407694896]
+position = Vector2(0.5984691, -571.33075)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_j26ur")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=655612550]
+position = Vector2(-4.787607, 565.9295)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_hh2m5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=151784761]
+position = Vector2(-839.3274, 372.68533)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_kuytf")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=185305357]
+position = Vector2(839.028, 364.8835)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_kxnal")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1925256138]
+position = Vector2(839.3276, -425.7975)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_81xib")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1812831020]
+position = Vector2(-839.0283, -414.09485)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_xhh5x")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=960630057]
+position = Vector2(700.1875, -432.09888)
+rotation = 1.7191687
+scale = Vector2(0.6682484, 0.97727984)
+shape = SubResource("CapsuleShape2D_idpv6")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=1127630858]
+position = Vector2(673.8556, 450.103)
+rotation = -1.8586549
+scale = Vector2(1.0000004, 1)
+shape = SubResource("CapsuleShape2D_on558")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=1189097319]
+position = Vector2(-648.72064, 469.30737)
+rotation = -1.3614019
+scale = Vector2(1.0000004, 1)
+shape = SubResource("CapsuleShape2D_3t07l")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=1534268314]
+position = Vector2(47.277637, -5.401239)
+rotation = 1.5707964
+scale = Vector2(1.0000002, 1)
+shape = SubResource("CapsuleShape2D_x5dtk")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1753777462]
+position = Vector2(-669.06805, -452.50354)
+rotation = 4.5293603
+scale = Vector2(1.0000002, 1)
+shape = SubResource("CapsuleShape2D_rpf03")

@@ -1,10 +1,667 @@
 [gd_scene format=3 uid="uid://dgi5he212wo8"]
 
 [ext_resource type="Script" uid="uid://b6yoyyxj7d8y4" path="res://characters/enemy/enemy.gd" id="1_bm2dv"]
-[ext_resource type="Texture2D" uid="uid://b88ejci0xtx5g" path="res://characters/player/gBot_pieces.webp" id="2_iuxou"]
+[ext_resource type="Texture2D" uid="uid://de2ahwfbts1f7" path="res://characters/enemy/catthorny.png" id="2_bm2dv"]
+
+[sub_resource type="Animation" id="Animation_427j3"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot/Skeleton2D/hip/left leg:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-37, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pivot/Skeleton2D/hip/left leg:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pivot/Skeleton2D/hip/left leg:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pivot/Skeleton2D/hip/right leg:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(20, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("pivot/Skeleton2D/hip/right leg:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("pivot/Skeleton2D/hip/right leg:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("pivot/Skeleton2D/hip/torso:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("pivot/Skeleton2D/hip/torso:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-57, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("pivot/Skeleton2D/hip/torso:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-57, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-31, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:position:x")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(32, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:position:y")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-42, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/15/type = "bezier"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("pivot/Skeleton2D/hip/torso/head:position:x")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/16/type = "bezier"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("pivot/Skeleton2D/hip/torso/head:position:y")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-58, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/17/type = "bezier"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("pivot/Skeleton2D/hip/torso/head:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/18/type = "bezier"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("pivot/Skeleton2D/hip:position:x")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(15, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/19/type = "bezier"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("pivot/Skeleton2D/hip:position:y")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(73, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_bm2dv"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot/Skeleton2D/hip/left leg:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-37, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pivot/Skeleton2D/hip/left leg:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(2, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pivot/Skeleton2D/hip/left leg:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pivot/Skeleton2D/hip/right leg:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(20, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("pivot/Skeleton2D/hip/right leg:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("pivot/Skeleton2D/hip/right leg:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("pivot/Skeleton2D/hip/torso:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 2, 0),
+"points": PackedFloat32Array(3, -0.25, 0, 0.25, 0, 1, -0.0888889, 0.33333334, 0, 0, 3, -0.25, 0, 0.25, 0, 7.1127815, -0.033986352, -0.8333334, 0, 0, 3, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.7, 1.1, 1.6333333, 1.9627485)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("pivot/Skeleton2D/hip/torso:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 2, 0),
+"points": PackedFloat32Array(-57, -0.25, 0, 0.25, 0, -52, -0.0888889, -0.8333333, 0, 0, -57, -0.25, 0, 0.25, 0, -53, -0.033986352, -0.66666675, 0, 0, -57, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.7, 1.1, 1.6333333, 1.9627485)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("pivot/Skeleton2D/hip/torso:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-57, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-31, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 2, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.040739015, -0.10000001, 0, 0.055555563, 0, 0, -0.25, 0, 0.25, 0, 0.16024302, -0.11111113, 0, 0.055555545, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.6, 0.9333334, 1.6000001, 1.9333334)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:position:x")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(32, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:position:y")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-42, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 2, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0.040739015, -0.10000001, 0, 0.055555563, 0, 0, -0.25, 0, 0.25, 0, 0.16024302, -0.11111113, 0, 0.055555545, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.6, 0.9333334, 1.6000001, 1.9333334)
+}
+tracks/15/type = "bezier"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("pivot/Skeleton2D/hip/torso/head:position:x")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 2, 0),
+"points": PackedFloat32Array(-1, -0.25, 0, 0.25, 0, -1.9097745, -0.09, 1.6666667, 0, 0, -1, -0.25, 0, 0.25, 0, 0, -0.07222223, -0.6666667, 0, 0, -1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.53333336, 1, 1.5666667, 2)
+}
+tracks/16/type = "bezier"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("pivot/Skeleton2D/hip/torso/head:position:y")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 2, 0),
+"points": PackedFloat32Array(-58, -0.25, 0, 0.25, 0, -53.037594, -0.09, -2.1666667, 0, 0, -58, -0.25, 0, 0.25, 0, -48.902256, -0.07222223, -2.8333328, 0, 0, -58, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.53333336, 1, 1.5666667, 2)
+}
+tracks/17/type = "bezier"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("pivot/Skeleton2D/hip/torso/head:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"handle_modes": PackedInt32Array(0, 2, 0, 2, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -0.07916999, -0.09, 0.013194998, 0, 0, 0, -0.25, 0, 0.25, 0, 0.232, -0.07222223, -0.04363635, 0, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.53333336, 1, 1.5666667, 2)
+}
+
+[sub_resource type="Animation" id="Animation_iuxou"]
+resource_name = "walk"
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("pivot/Skeleton2D/hip/left leg:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-38, -0.25, 0, 0.25, 0, -25.999996, -0.16666667, -2.0000007, 0, 0, -47.999996, -0.083333336, 3.6666667, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("pivot/Skeleton2D/hip/left leg:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-3, -0.25, 0, 0.25, 0, 6, -0.16666667, -1.5, 0, 0, 9, -0.083333336, -0.5, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pivot/Skeleton2D/hip/left leg:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(0.39107457, -0.25, 0, 0.25, 0, -0.039147228, -0.16666667, 0.071703635, 0, 0, -0.05136925, -0.083333336, 0.0020370036, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pivot/Skeleton2D/hip/right leg:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(35, -0.25, 0, 0.25, 0, 8, -0.16666667, 4.5, 0, 0, 25, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("pivot/Skeleton2D/hip/right leg:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(7, -0.25, 0, 0.25, 0, 4, -0.16666667, 0.5, 0, 0, -5, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("pivot/Skeleton2D/hip/right leg:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(0.31705406, -0.25, 0, 0.25, 0, 0.008635141, -0.16666667, 0.051403157, 0, 0, -0.39037994, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("pivot/Skeleton2D/hip/torso:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(3, -0.25, 0, 0.25, 0, 1, -0.16666667, 0.33333334, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("pivot/Skeleton2D/hip/torso:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(-57, -0.25, 0, 0.25, 0, -55, -0.16666667, -0.33333334, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("pivot/Skeleton2D/hip/torso:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-0.1277374, -0.25, 0, 0.25, 0, 0, -0.16666667, -0.021289568, 0, 0, 0.18516958, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/9/type = "bezier"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-57, -0.25, 0, 0.25, 0, -57, -0.16666667, 0, 0, 0, -57, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/10/type = "bezier"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-31, -0.25, 0, 0.25, 0, -31, -0.16666667, 0, 0, 0, -31, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/11/type = "bezier"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("pivot/Skeleton2D/hip/torso/left arm:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(0.15342334, 0, 0, 0.16666667, -0.017748494, 0, -0.16666667, 0.025570557, 0, 0, -0.34534132, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/12/type = "bezier"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:position:x")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(32, -0.25, 0, 0.25, 0, 32, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/13/type = "bezier"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:position:y")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(-42, -0.25, 0, 0.25, 0, -42, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/14/type = "bezier"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("pivot/Skeleton2D/hip/torso/right arm:rotation")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-0.16542035, 0, 0, 0.16666667, 0.011571035, -0.11870414, -0.16666667, -0.0077860355, 0, 0, -0.24608472, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/15/type = "bezier"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("pivot/Skeleton2D/hip/torso/head:position:x")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-1, -0.25, 0, 0.25, 0, 0, -0.16666667, -0.16666667, 0, 0, -9.146227, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/16/type = "bezier"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("pivot/Skeleton2D/hip/torso/head:position:y")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-58, -0.25, 0, 0.25, 0, -47, -0.16666667, -1.8333334, 0, 0, -37.965076, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/17/type = "bezier"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("pivot/Skeleton2D/hip/torso/head:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(-0.14465676, -0.25, 0, 0.25, 0, 0.15842819, -0.16666667, -0.05051416, 0, 0, 0.43116647, -0.083333336, 0, 0.083333336, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/18/type = "bezier"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("pivot/Skeleton2D/hip:position:x")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(15, -0.25, 0, 0.25, 0, 15, -0.16666667, 0, 0, 0, 17, -0.083333336, -0.33333334, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+tracks/19/type = "bezier"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("pivot/Skeleton2D/hip:position:y")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2),
+"points": PackedFloat32Array(65, -0.25, 0, 0.25, 0, 73, -0.16666667, -1.3333334, 0, 0, 65, -0.083333336, 1.3333334, 0, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_427j3"]
+_data = {
+&"RESET": SubResource("Animation_427j3"),
+&"idle": SubResource("Animation_bm2dv"),
+&"walk": SubResource("Animation_iuxou")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exd8k"]
-size = Vector2(171, 252)
+size = Vector2(143, 259)
 
 [sub_resource type="Gradient" id="Gradient_bm2dv"]
 colors = PackedColorArray(0, 0, 0, 1, 0.171875, 0.06711345, 0, 1)
@@ -22,34 +679,138 @@ fill_from = Vector2(0.115384616, 0.15384616)
 fill_to = Vector2(0.8076923, 0.62393165)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm2dv"]
-size = Vector2(195.5, 237.5)
+size = Vector2(155, 261)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iuxou"]
-size = Vector2(91.5, 93)
+size = Vector2(73.875, 76.25)
 
-[node name="enemy" type="CharacterBody2D" unique_id=1237882997 node_paths=PackedStringArray("healthbar")]
+[node name="enemy" type="CharacterBody2D" unique_id=1237882997 node_paths=PackedStringArray("pivot", "anim", "healthbar")]
+z_index = 2
 collision_layer = 2
-collision_mask = 3
 script = ExtResource("1_bm2dv")
+pivot = NodePath("pivot")
+anim = NodePath("AnimationPlayer")
+speed = 150.0
 healthbar = NodePath("TextureProgressBar")
+i_time = 0.2
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=941557786]
-position = Vector2(9, 7.9999924)
-rotation = -0.0017337649
-scale = Vector2(0.54197985, 0.54197985)
-texture = ExtResource("2_iuxou")
-region_enabled = true
-region_rect = Rect2(461.20197, 244.66183, 382.65723, 451.4501)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=545511]
+libraries/ = SubResource("AnimationLibrary_427j3")
+
+[node name="pivot" type="Node2D" parent="." unique_id=1991184255]
+
+[node name="polygons" type="Node2D" parent="pivot" unique_id=866041624]
+scale = Vector2(0.4300741, 0.4300741)
+
+[node name="right arm" type="Polygon2D" parent="pivot/polygons" unique_id=1823979606]
+position = Vector2(-829.4427, -528.2604)
+texture = ExtResource("2_bm2dv")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(703.4387, 738.6929, 779.3032, 821.4541, 940.6871, 653.17615, 1011.0326, 464.2054, 908.96045, 435.23898, 813.78577, 613.1754)
+uv = PackedVector2Array(703.4387, 738.6929, 779.3032, 821.4541, 940.6871, 653.17615, 1011.0326, 464.2054, 908.96045, 435.23898, 813.78577, 613.1754)
+bones = ["hip", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/left leg", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/right leg", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/torso", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/torso/left arm", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/torso/right arm", PackedFloat32Array(1, 1, 1, 1, 1, 1), "hip/torso/head", PackedFloat32Array(0, 0, 0, 0, 0, 0)]
+
+[node name="right leg" type="Polygon2D" parent="pivot/polygons" unique_id=221768945]
+position = Vector2(-496.44266, -612.2603)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_bm2dv")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(536.72656, 905.8872, 669.37665, 913.1415, 625.8514, 761.8373, 541.0196, 766.0684, 523.30853, 796.98773)
+uv = PackedVector2Array(536.72656, 905.8872, 669.37665, 913.1415, 625.8514, 761.8373, 541.0196, 766.0684, 523.30853, 796.98773)
+bones = ["hip", PackedFloat32Array(0, 0, 0, 0, 0), "hip/left leg", PackedFloat32Array(0, 0, 0, 0, 0), "hip/right leg", PackedFloat32Array(1, 1, 1, 1, 1), "hip/torso", PackedFloat32Array(0, 0, 0, 0, 0), "hip/torso/left arm", PackedFloat32Array(0, 0, 0, 0, 0), "hip/torso/right arm", PackedFloat32Array(0, 0, 0, 0, 0), "hip/torso/head", PackedFloat32Array(0, 0, 0, 0, 0)]
+
+[node name="left leg" type="Polygon2D" parent="pivot/polygons" unique_id=1791943525]
+position = Vector2(-469.4427, -605.2604)
+texture = ExtResource("2_bm2dv")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(349.90924, 756.7624, 425.715, 758.1161, 496.78287, 780.45166, 471.06305, 894.83716, 308.6222, 875.8857)
+uv = PackedVector2Array(349.90924, 756.7624, 425.715, 758.1161, 496.78287, 780.45166, 471.06305, 894.83716, 308.6222, 875.8857)
+bones = ["hip", PackedFloat32Array(0, 0, 0, 0, 0), "hip/left leg", PackedFloat32Array(1, 1, 1, 1, 1), "hip/right leg", PackedFloat32Array(0, 0, 0, 0, 0), "hip/torso", PackedFloat32Array(0, 0, 0, 0, 0), "hip/torso/left arm", PackedFloat32Array(0, 0, 0, 0, 0), "hip/torso/right arm", PackedFloat32Array(0, 0, 0, 0, 0), "hip/torso/head", PackedFloat32Array(0, 0, 0, 0, 0)]
+
+[node name="torso" type="Polygon2D" parent="pivot/polygons" unique_id=1849126784]
+position = Vector2(-486.4427, -562.2604)
+texture = ExtResource("2_bm2dv")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(319.81604, 726.6414, 502.07855, 777.88763, 697.8771, 723.73816, 695.18713, 608.1789, 676.9354, 501.92334, 625.35077, 453.52948, 485.48724, 478.5241, 382.31808, 467.8885, 315.31268, 623.7076)
+uv = PackedVector2Array(319.81604, 726.6414, 502.07855, 777.88763, 697.8771, 723.73816, 695.18713, 608.1789, 676.9354, 501.92334, 625.35077, 453.52948, 485.48724, 478.5241, 382.31808, 467.8885, 315.31268, 623.7076)
+bones = ["hip", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "hip/left leg", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "hip/right leg", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "hip/torso", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1), "hip/torso/left arm", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "hip/torso/right arm", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "hip/torso/head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)]
+
+[node name="left arm" type="Polygon2D" parent="pivot/polygons" unique_id=365356243]
+position = Vector2(-314.4427, -507.26035)
+texture = ExtResource("2_bm2dv")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(-16.557297, 721.4302, 51.57617, 812.32166, 229.49414, 683.7063, 298.089, 428.61908, 158.75623, 377.1725, 17.279175, 475.77762)
+uv = PackedVector2Array(-16.557297, 721.4302, 51.57617, 812.32166, 229.49414, 683.7063, 298.089, 428.61908, 158.75623, 377.1725, 17.279175, 475.77762)
+bones = ["hip", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/left leg", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/right leg", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/torso", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/torso/left arm", PackedFloat32Array(1, 1, 1, 1, 1, 1), "hip/torso/right arm", PackedFloat32Array(0, 0, 0, 0, 0, 0), "hip/torso/head", PackedFloat32Array(0, 0, 0, 0, 0, 0)]
+
+[node name="head" type="Polygon2D" parent="pivot/polygons" unique_id=1906756623]
+position = Vector2(-470.4427, -401.26035)
+texture = ExtResource("2_bm2dv")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(347.5199, 359.54623, 543.41254, 355.5072, 715.0711, 252.5121, 784.40894, 77.74841, 660.04834, -21.739666, 581.28735, 39.403732, 252.77109, 55.984993, 307.69556, 356.52142)
+uv = PackedVector2Array(347.5199, 359.54623, 543.41254, 355.5072, 715.0711, 252.5121, 784.40894, 77.74841, 660.04834, -21.739666, 581.28735, 39.403732, 252.77109, 55.984993, 307.69556, 356.52142)
+bones = ["hip", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0), "hip/left leg", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0), "hip/right leg", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0), "hip/torso", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0), "hip/torso/left arm", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0), "hip/torso/right arm", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0), "hip/torso/head", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1)]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="pivot" unique_id=1687202372]
+
+[node name="hip" type="Bone2D" parent="pivot/Skeleton2D" unique_id=850905623]
+position = Vector2(15, 73)
+rest = Transform2D(1, 0, 0, 1, 15, 73)
+
+[node name="left leg" type="Bone2D" parent="pivot/Skeleton2D/hip" unique_id=1549087017]
+position = Vector2(-37, 2)
+rest = Transform2D(1, 0, 0, 1, -37, 2)
+auto_calculate_length_and_angle = false
+length = 39.419
+bone_angle = 100.944984
+
+[node name="right leg" type="Bone2D" parent="pivot/Skeleton2D/hip" unique_id=880518985]
+position = Vector2(20, 3)
+rest = Transform2D(1, 0, 0, 1, 20, 3)
+auto_calculate_length_and_angle = false
+length = 39.419
+bone_angle = 73.03499
+
+[node name="torso" type="Bone2D" parent="pivot/Skeleton2D/hip" unique_id=17802470]
+position = Vector2(3, -57)
+rest = Transform2D(1, 0, 0, 1, 3, -57)
+auto_calculate_length_and_angle = false
+length = 39.419
+bone_angle = 73.03497
+
+[node name="left arm" type="Bone2D" parent="pivot/Skeleton2D/hip/torso" unique_id=566705377]
+position = Vector2(-57, -31)
+scale = Vector2(0.99999976, 0.99999976)
+rest = Transform2D(1, 0, 0, 1, -57, -31)
+auto_calculate_length_and_angle = false
+length = 145.039
+bone_angle = 121.634995
+
+[node name="right arm" type="Bone2D" parent="pivot/Skeleton2D/hip/torso" unique_id=1143959065]
+position = Vector2(32, -42)
+scale = Vector2(0.9999999, 0.9999999)
+rest = Transform2D(1, 0, 0, 1, 32, -42)
+auto_calculate_length_and_angle = false
+length = 145.039
+bone_angle = 121.634995
+
+[node name="head" type="Bone2D" parent="pivot/Skeleton2D/hip/torso" unique_id=229320805]
+position = Vector2(-1, -58)
+scale = Vector2(0.99999917, 0.99999917)
+rest = Transform2D(1, 0, 0, 1, -1, -58)
+auto_calculate_length_and_angle = false
+length = 83.683
+bone_angle = -99.153984
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008618576]
-position = Vector2(6.5, 13)
+position = Vector2(7.5, -10.5)
 shape = SubResource("RectangleShape2D_exd8k")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=2145807528]
-offset_left = -66.0
-offset_top = -143.99998
-offset_right = -26.0
-offset_bottom = -103.999985
+offset_left = -75.0
+offset_top = -186.0
+offset_right = -35.0
+offset_bottom = -146.0
 scale = Vector2(3.6888726, 0.5613111)
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_exd8k")
@@ -60,7 +821,7 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=233623694]
-position = Vector2(10, 10)
+position = Vector2(4.5, -11.5)
 shape = SubResource("RectangleShape2D_bm2dv")
 debug_color = Color(0.10005588, 0.70196074, 0, 0.41960785)
 
@@ -69,7 +830,7 @@ collision_layer = 8
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1460336255]
-position = Vector2(20, 14)
+position = Vector2(13, -13)
 shape = SubResource("RectangleShape2D_iuxou")
 debug_color = Color(0.70196074, 0, 0.011556242, 0.41960785)
 

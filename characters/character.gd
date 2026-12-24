@@ -1,5 +1,7 @@
 class_name CharacterScript extends CharacterBody2D
 
+@export var anim: AnimationPlayer
+
 @export var speed := 300.0
 ##time to start and stop walking. in proportion to speed
 @export var movement_ease := 5
@@ -14,13 +16,14 @@ var cur_direction: Vector2
 
 var cur_health: int
 
-var i_time := 1.
+@export var i_time := 1.
 
 var attack_in_contact_with: Array[CharacterScript]
 
 var taking_damage := 0
 
 var invincible := false
+
 
 func _ready() -> void:
 	cur_health = max_health
@@ -53,10 +56,18 @@ func taking_damage_process():
 		await get_tree().create_timer(i_time).timeout
 		invincible = false
 
+func knockback_from(from: Vector2, force: float):
+	var dir := (global_position - from).normalized()
+	knockback_dir(dir, force)
+
+func knockback_dir(dir: Vector2, force: float):
+	if invincible: return
+	velocity += dir*force
+
 #func damage_all_contacted():
 #	for c in attack_in_contact_with:
 #		c.take_damage()
 
 func update_healthbar():
 	healthbar.value = cur_health
-	print("curhealth eh ", cur_health)
+	#print("curhealth eh ", cur_health)

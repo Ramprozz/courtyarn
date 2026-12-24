@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://beuq3ta22ihbh"]
+
+[ext_resource type="Texture2D" uid="uid://cwvv577duhgay" path="res://LEVEL 1.png" id="1_008rj"]
+[ext_resource type="PackedScene" uid="uid://d2ow0lcxcfwxw" path="res://characters/player/player.tscn" id="1_ictaq"]
+[ext_resource type="PackedScene" uid="uid://dgi5he212wo8" path="res://characters/enemy/enemy.tscn" id="2_008rj"]
+[ext_resource type="PackedScene" uid="uid://cywo4wvin8vra" path="res://things/camera_bounds.tscn" id="2_gew0w"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_0dlv0"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_gew0w"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="7_gew0w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuuhd"]
+size = Vector2(1827.6683, 1303.4983)
+
+[sub_resource type="Resource" id="Resource_dse2w"]
+script = ExtResource("6_gew0w")
+
+[node name="cena test" type="Node2D" unique_id=2067369135]
+
+[node name="level2" type="Node2D" parent="." unique_id=873535188]
+position = Vector2(2296, 544.00006)
+scale = Vector2(0.8354906, 0.83314264)
+
+[node name="Level2" type="Sprite2D" parent="level2" unique_id=1302677321]
+position = Vector2(235.7898, -412.8946)
+scale = Vector2(1.0000004, 1)
+texture = ExtResource("1_008rj")
+
+[node name="Level1" type="Sprite2D" parent="level2" unique_id=2036855865]
+scale = Vector2(1.0000001, 1)
+texture = ExtResource("1_008rj")
+
+[node name="camera_bounds" parent="level2" unique_id=1785067905 instance=ExtResource("2_gew0w")]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="level2/camera_bounds" unique_id=306622352]
+position = Vector2(227.4112, -418.89594)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_iuuhd")
+
+[node name="level1" type="Node2D" parent="." unique_id=2016509838]
+position = Vector2(766.6907, 540.875)
+scale = Vector2(0.8354906, 0.83314264)
+
+[node name="Level1" type="Sprite2D" parent="level1" unique_id=91548456]
+scale = Vector2(1.0000001, 1)
+texture = ExtResource("1_008rj")
+
+[node name="camera_bounds" parent="level1" unique_id=1705683755 instance=ExtResource("2_gew0w")]
+
+[node name="player" parent="." unique_id=1237882997 instance=ExtResource("1_ictaq")]
+position = Vector2(457.00006, -172)
+scale = Vector2(0.35882148, 0.35882148)
+
+[node name="enemy" parent="." unique_id=1069977369 instance=ExtResource("2_008rj")]
+position = Vector2(955, 133)
+scale = Vector2(0.35882148, 0.35882148)
+
+[node name="enemy2" parent="." unique_id=1786466151 instance=ExtResource("2_008rj")]
+position = Vector2(976.00006, 386)
+scale = Vector2(0.35882148, 0.35882148)
+
+[node name="enemy3" parent="." unique_id=989195216 instance=ExtResource("2_008rj")]
+position = Vector2(737.00006, 488)
+scale = Vector2(0.35882148, 0.35882148)
+
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=831025311 node_paths=PackedStringArray("follow_target") groups=["pcam"]]
+top_level = true
+position = Vector2(457.00006, -172)
+script = ExtResource("5_0dlv0")
+position_smoothing_speed = 0.0
+follow_mode = 5
+follow_target = NodePath("../player")
+tween_resource = SubResource("Resource_dse2w")
+follow_damping_value = Vector2(0.2, 0.2)
+lookahead_multiplier = 10.0
+draw_limits = true
+metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=232066159]
+physics_interpolation_mode = 1
+top_level = true
+position = Vector2(457.00006, -172)
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+editor_draw_limits = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=1402979757]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("7_gew0w")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[editable path="level2/camera_bounds"]

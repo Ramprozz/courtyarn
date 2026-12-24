@@ -1,5 +1,22 @@
 [gd_scene format=3 uid="uid://d2ow0lcxcfwxw"]
 
-[node name="player" type="Node2D" unique_id=1618585396]
+[ext_resource type="Texture2D" uid="uid://bxt3cabltr1vg" path="res://PORTAS.png" id="1_508ok"]
+[ext_resource type="Script" uid="uid://cutsw2bsln1qi" path="res://characters/player/player.gd" id="1_xxgcw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exd8k"]
+size = Vector2(171, 252)
+
+[node name="player" type="CharacterBody2D" unique_id=1237882997 groups=["Player"]]
+collision_layer = 5
+script = ExtResource("1_xxgcw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=941557786]
+position = Vector2(14, -54)
+rotation = -1.5707964
+texture = ExtResource("1_508ok")
+region_enabled = true
+region_rect = Rect2(0, 278.3215, 435, 280.6785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008618576]
+position = Vector2(6.5, 13)
+shape = SubResource("RectangleShape2D_exd8k")

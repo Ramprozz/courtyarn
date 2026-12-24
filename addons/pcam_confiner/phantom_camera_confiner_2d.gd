@@ -246,13 +246,13 @@ func _attach_pcam() -> void:
 			% _pcam.name + "请在检视器里设为 Framed（推荐）/ Simple / Glued 之一。")
 		return
 	
-	create_tween().tween_property(_pcam, "global_position", _pos, transition_speed)
+	#await create_tween().tween_property(_pcam, "global_position", _proxy.global_position, transition_speed).finished
 	
-	var pos_before_follow := _pcam.global_position
+	#var pos_before_follow := _pcam.global_position
 	_pcam.set_follow_target(_proxy)
 	
-	_pcam.global_position = pos_before_follow
-	print(pos_before_follow, " but pcam is fucking ", _pcam.global_position)
+	#_pcam.global_position = pos_before_follow
+	#print(pos_before_follow, " but pcam is fucking ", _pcam.global_position)
 	
 	if _pcam.follow_damping:
 		print("[Confiner2D] 提示：相机 %s 开了 follow_damping，相机还会再平滑一次，会滞后于"
@@ -294,7 +294,7 @@ func _snap_initial_camera() -> void:
 	if cam == null:
 		return
 	cam.global_position = _pos
-	print("tweenin")
+	#print("tweenin")
 	if cam.has_method("reset_physics_interpolation"):
 		cam.reset_physics_interpolation()
 

@@ -6,9 +6,31 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exd8k"]
 size = Vector2(171, 252)
 
-[node name="player" type="CharacterBody2D" unique_id=1237882997 groups=["Player"]]
-collision_layer = 5
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxgcw"]
+size = Vector2(62.710144, 394.7925)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xxgcw"]
+radius = 53.009434
+
+[sub_resource type="Gradient" id="Gradient_bm2dv"]
+colors = PackedColorArray(0, 0, 0, 1, 0.171875, 0.06711345, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xxgcw"]
+gradient = SubResource("Gradient_bm2dv")
+
+[sub_resource type="Gradient" id="Gradient_iuxou"]
+offsets = PackedFloat32Array(0, 0.9933775)
+colors = PackedColorArray(0.84313726, 0, 0.011926894, 1, 0.41796875, 0, 0.0059125237, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_exd8k"]
+gradient = SubResource("Gradient_iuxou")
+fill_from = Vector2(0.115384616, 0.15384616)
+fill_to = Vector2(0.8076923, 0.62393165)
+
+[node name="player" type="CharacterBody2D" unique_id=1237882997 node_paths=PackedStringArray("healthbar") groups=["Player"]]
+collision_layer = 4
 script = ExtResource("1_xxgcw")
+healthbar = NodePath("CanvasLayer/TextureProgressBar")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=941557786]
 position = Vector2(14, -54)
@@ -20,3 +42,50 @@ region_rect = Rect2(0, 278.3215, 435, 280.6785)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008618576]
 position = Vector2(6.5, 13)
 shape = SubResource("RectangleShape2D_exd8k")
+
+[node name="tesoura" type="Node2D" parent="." unique_id=1443973342]
+position = Vector2(116.00001, -82)
+rotation = 0.7220162
+
+[node name="Sprite2D" type="Sprite2D" parent="tesoura" unique_id=1522055946]
+position = Vector2(64.8314, -83.743)
+rotation = -1.5707964
+scale = Vector2(1.2042592, 0.32781655)
+texture = ExtResource("1_508ok")
+region_enabled = true
+region_rect = Rect2(-2.6000366, -2.3348846, 435, 280.6785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="tesoura" unique_id=1593800659]
+
+[node name="hurtbox" type="Area2D" parent="tesoura" unique_id=1017506172]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="tesoura/hurtbox" unique_id=549821883]
+position = Vector2(74.73511, -58.20996)
+shape = SubResource("RectangleShape2D_xxgcw")
+debug_color = Color(0.70196074, 0.009644274, 0, 0.41960785)
+
+[node name="hitbox" type="Area2D" parent="." unique_id=619572332]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=2079631971]
+position = Vector2(2, 19)
+shape = SubResource("CircleShape2D_xxgcw")
+debug_color = Color(0.087985754, 0.70196074, 0, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2143731422]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1027435880]
+offset_left = 23.0
+offset_top = 13.0
+offset_right = 118.96427
+offset_bottom = 84.26172
+scale = Vector2(3.6888726, 0.5613111)
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_xxgcw")
+texture_progress = SubResource("GradientTexture2D_exd8k")
+
+[connection signal="area_entered" from="tesoura/hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="tesoura/hurtbox" to="." method="_on_hurtbox_area_exited"]

@@ -8,6 +8,25 @@ class_name CharacterScript extends CharacterBody2D
 
 var cur_direction: Vector2
 
+@export var max_health := 5
+
+@export var healthbar: TextureProgressBar
+
+var cur_health: int
+
+var i_time := 1.
+
+var attack_in_contact_with: Array[CharacterScript]
+
+var taking_damage := 0
+
+var invincible := false
+
+func _ready() -> void:
+	cur_health = max_health
+	if !healthbar: return
+	healthbar.max_value = max_health
+	update_healthbar()
 
 func character_movement():
 	if cur_direction:
@@ -16,3 +35,28 @@ func character_movement():
 		velocity = velocity.move_toward(Vector2.ZERO, mov_ease_amount)
 	
 	move_and_slide()
+
+func take_damage(amount: int = 1):
+	cur_health -= amount
+	if healthbar: update_healthbar()
+
+func start_taking_damage(amount: int = 1):
+	taking_damage = amount
+
+func stop_taking_damage():
+	taking_damage = 0
+
+func taking_damage_process():
+	if taking_damage > 0 and !invincible:
+		take_damage(taking_damage)
+		invincible = true
+		await get_tree().create_timer(i_time).timeout
+		invincible = false
+
+#func damage_all_contacted():
+#	for c in attack_in_contact_with:
+#		c.take_damage()
+
+func update_healthbar():
+	healthbar.value = cur_health
+	print("curhealth eh ", cur_health)

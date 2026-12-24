@@ -11,7 +11,8 @@ extends Node2D
 ## to them.
 
 ##px/s
-@export var position_smoothing_speed := .01
+#@export var position_smoothing_speed := .01
+@export var change_follow_speed := 10.
 
 #region Constants
 
@@ -1507,6 +1508,10 @@ func get_follow_mode() -> int:
 
 ## Assigns a new [Node2D] as the [member follow_target].
 func set_follow_target(value: Node2D) -> void:
+	print("setfollow twween")
+	if get_tree():
+		await get_tree().create_tween().tween_property(self, "follow_offset", value.global_position-global_position, change_follow_speed).finished
+	print("setfollow twweennnnnnnnnnnnnnn")
 	if follow_mode == FollowMode.NONE or follow_mode == FollowMode.GROUP: return
 	if follow_target == value: return
 	follow_target = value

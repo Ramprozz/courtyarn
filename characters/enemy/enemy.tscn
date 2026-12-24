@@ -6,10 +6,32 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exd8k"]
 size = Vector2(171, 252)
 
-[node name="enemy" type="CharacterBody2D" unique_id=1237882997]
+[sub_resource type="Gradient" id="Gradient_bm2dv"]
+colors = PackedColorArray(0, 0, 0, 1, 0.171875, 0.06711345, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_exd8k"]
+gradient = SubResource("Gradient_bm2dv")
+
+[sub_resource type="Gradient" id="Gradient_iuxou"]
+offsets = PackedFloat32Array(0, 0.9933775)
+colors = PackedColorArray(0.84313726, 0, 0.011926894, 1, 0.41796875, 0, 0.0059125237, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ixbpm"]
+gradient = SubResource("Gradient_iuxou")
+fill_from = Vector2(0.115384616, 0.15384616)
+fill_to = Vector2(0.8076923, 0.62393165)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm2dv"]
+size = Vector2(195.5, 237.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuxou"]
+size = Vector2(91.5, 93)
+
+[node name="enemy" type="CharacterBody2D" unique_id=1237882997 node_paths=PackedStringArray("healthbar")]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_bm2dv")
+healthbar = NodePath("TextureProgressBar")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=941557786]
 position = Vector2(9, 7.9999924)
@@ -22,3 +44,34 @@ region_rect = Rect2(461.20197, 244.66183, 382.65723, 451.4501)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008618576]
 position = Vector2(6.5, 13)
 shape = SubResource("RectangleShape2D_exd8k")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=2145807528]
+offset_left = -66.0
+offset_top = -143.99998
+offset_right = -26.0
+offset_bottom = -103.999985
+scale = Vector2(3.6888726, 0.5613111)
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_exd8k")
+texture_progress = SubResource("GradientTexture2D_ixbpm")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=148444721 groups=["hitboxes"]]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=233623694]
+position = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_bm2dv")
+debug_color = Color(0.10005588, 0.70196074, 0, 0.41960785)
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1531126028]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1460336255]
+position = Vector2(20, 14)
+shape = SubResource("RectangleShape2D_iuxou")
+debug_color = Color(0.70196074, 0, 0.011556242, 0.41960785)
+
+[connection signal="area_entered" from="hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="hurtbox" to="." method="_on_hurtbox_area_exited"]

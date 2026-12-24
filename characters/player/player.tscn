@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bxt3cabltr1vg" path="res://PORTAS.png" id="1_508ok"]
 [ext_resource type="Script" uid="uid://cutsw2bsln1qi" path="res://characters/player/player.gd" id="1_xxgcw"]
 [ext_resource type="Texture2D" uid="uid://cpyta3t65lojl" path="res://characters/player/protagonistar.png" id="2_exd8k"]
+[ext_resource type="Texture2D" uid="uid://og65lmdb70ei" path="res://characters/player/tesoura.png" id="3_5dc8e"]
 
 [sub_resource type="Animation" id="Animation_exd8k"]
 length = 0.001
@@ -365,11 +366,11 @@ _data = {
 &"walk_right": SubResource("Animation_5dc8e")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_exd8k"]
-size = Vector2(118, 208)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xxgcw"]
 size = Vector2(62.710144, 394.7925)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exd8k"]
+size = Vector2(118, 208)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xxgcw"]
 radius = 30.016663
@@ -393,7 +394,7 @@ fill_to = Vector2(0.8076923, 0.62393165)
 collision_layer = 4
 script = ExtResource("1_xxgcw")
 anim = NodePath("AnimationPlayer")
-tesoura_anim = NodePath("tesoura/AnimationPlayer")
+tesoura_anim = NodePath("turn_pivot/tesoura/AnimationPlayer")
 turn_pivot = NodePath("turn_pivot")
 healthbar = NodePath("CanvasLayer/TextureProgressBar")
 
@@ -404,6 +405,7 @@ autoplay = &"walk_right"
 [node name="turn_pivot" type="Node2D" parent="." unique_id=151255039]
 
 [node name="sprite polys" type="Node2D" parent="turn_pivot" unique_id=1640866123]
+z_index = 1
 position = Vector2(27, 10)
 scale = Vector2(0.23022877, 0.23022877)
 
@@ -493,16 +495,69 @@ scale = Vector2(0.9999999, 0.9999999)
 rest = Transform2D(1, 0, 0, 1, -27, -52)
 auto_calculate_length_and_angle = false
 length = 54.1
-bone_angle = 163.82999
+bone_angle = 163.82997
 
 [node name="head" type="Bone2D" parent="turn_pivot/sprite polys/Skeleton2D/hip" unique_id=320947973]
 position = Vector2(0, -68)
 rotation = 0.14524688
-scale = Vector2(0.9999992, 0.9999992)
+scale = Vector2(0.9999985, 0.9999985)
 rest = Transform2D(1, 0, 0, 1, 0, -68)
 auto_calculate_length_and_angle = false
 length = 54.1
 bone_angle = 270.0
+
+[node name="tesoura" type="Node2D" parent="turn_pivot" unique_id=1443973342]
+position = Vector2(3.0000076, -262.99997)
+rotation = 0.38748774
+scale = Vector2(0.44928214, 0.44928214)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="turn_pivot/tesoura" unique_id=1593800659]
+
+[node name="hurtbox" type="Area2D" parent="turn_pivot/tesoura" unique_id=1017506172]
+position = Vector2(318.13666, 396.63828)
+scale = Vector2(5.8652673, 1.3216119)
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="turn_pivot/tesoura/hurtbox" unique_id=549821883]
+position = Vector2(9.463364, -70.96085)
+shape = SubResource("RectangleShape2D_xxgcw")
+debug_color = Color(0.70196074, 0.009644274, 0, 0.41960785)
+
+[node name="polygons" type="Node2D" parent="turn_pivot/tesoura" unique_id=1960935097]
+
+[node name="direita" type="Polygon2D" parent="turn_pivot/tesoura/polygons" unique_id=187749975]
+texture = ExtResource("3_5dc8e")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(-29.051514, 683.42566, 93.34717, 695.9794, 265.96082, 532.78107, 385.2212, 539.0579, 589.2191, 146.75424, 570.38855, 14.940199, 278.51453, 385.27487, 165.53113, 463.7356)
+uv = PackedVector2Array(-29.051514, 683.42566, 93.34717, 695.9794, 265.96082, 532.78107, 385.2212, 539.0579, 589.2191, 146.75424, 570.38855, 14.940199, 278.51453, 385.27487, 165.53113, 463.7356)
+bones = ["middle", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0), "middle/direita", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1), "middle/esquerda", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)]
+
+[node name="esquerda" type="Polygon2D" parent="turn_pivot/tesoura/polygons" unique_id=1633577969]
+position = Vector2(-314.06567, -75.19808)
+texture = ExtResource("3_5dc8e")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(722.6985, 868.5431, 848.0148, 853.92285, 781.17944, 571.961, 712.2554, 432.02438, 683.0137, 35.187817, 597.38074, 139.61813, 612.001, 578.22546, 710.1648, 663.85803, 728.9623, 851.8326)
+uv = PackedVector2Array(722.6985, 868.5431, 848.0148, 853.92285, 781.17944, 571.961, 712.2554, 432.02438, 683.0137, 35.187817, 597.38074, 139.61813, 612.001, 578.22546, 710.1648, 663.85803, 728.9623, 851.8326)
+bones = ["middle", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "middle/direita", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0), "middle/esquerda", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1)]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="turn_pivot/tesoura" unique_id=1073770628]
+
+[node name="middle" type="Bone2D" parent="turn_pivot/tesoura/Skeleton2D" unique_id=1267266134]
+position = Vector2(352, 433)
+rest = Transform2D(1, 0, 0, 1, 352, 433)
+
+[node name="direita" type="Bone2D" parent="turn_pivot/tesoura/Skeleton2D/middle" unique_id=57472214]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 367.29
+bone_angle = -58.097996
+
+[node name="esquerda" type="Bone2D" parent="turn_pivot/tesoura/Skeleton2D/middle" unique_id=377762211]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 395.66
+bone_angle = -93.301994
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008618576]
 visible = false
@@ -517,31 +572,6 @@ texture = ExtResource("1_508ok")
 region_enabled = true
 region_rect = Rect2(0, 278.3215, 435, 280.6785)
 
-[node name="tesoura" type="Node2D" parent="." unique_id=1443973342]
-visible = false
-position = Vector2(116.00001, -82)
-rotation = 0.7220162
-
-[node name="Sprite2D" type="Sprite2D" parent="tesoura" unique_id=1522055946]
-visible = false
-position = Vector2(64.8314, -83.743)
-rotation = -1.5707964
-scale = Vector2(1.2042592, 0.32781655)
-texture = ExtResource("1_508ok")
-region_enabled = true
-region_rect = Rect2(-2.6000366, -2.3348846, 435, 280.6785)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="tesoura" unique_id=1593800659]
-
-[node name="hurtbox" type="Area2D" parent="tesoura" unique_id=1017506172]
-collision_layer = 8
-collision_mask = 8
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="tesoura/hurtbox" unique_id=549821883]
-position = Vector2(9.463364, -70.96085)
-shape = SubResource("RectangleShape2D_xxgcw")
-debug_color = Color(0.70196074, 0.009644274, 0, 0.41960785)
-
 [node name="hitbox" type="Area2D" parent="." unique_id=619572332]
 collision_layer = 8
 collision_mask = 8
@@ -552,7 +582,6 @@ shape = SubResource("CircleShape2D_xxgcw")
 debug_color = Color(0.087985754, 0.70196074, 0, 0.41960785)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2143731422]
-visible = false
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1027435880]
 offset_left = 23.0
@@ -564,5 +593,5 @@ nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_xxgcw")
 texture_progress = SubResource("GradientTexture2D_exd8k")
 
-[connection signal="area_entered" from="tesoura/hurtbox" to="." method="_on_hurtbox_area_entered"]
-[connection signal="area_exited" from="tesoura/hurtbox" to="." method="_on_hurtbox_area_exited"]
+[connection signal="area_entered" from="turn_pivot/tesoura/hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="turn_pivot/tesoura/hurtbox" to="." method="_on_hurtbox_area_exited"]

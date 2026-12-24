@@ -108,7 +108,7 @@ position = Vector2(4, 120)
 rest = Transform2D(1, 0, 0, 1, 4, 120)
 auto_calculate_length_and_angle = false
 length = 164.8
-bone_angle = 85.090996
+bone_angle = 85.09099
 
 [node name="leg_left" type="Bone2D" parent="Skeleton2D/hip" unique_id=2012959128]
 position = Vector2(49, -22)

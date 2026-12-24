@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cywo4wvin8vra"]
+
+[ext_resource type="Script" uid="uid://52ocboptmlfn" path="res://area_scenes/tests/camera_bounds.gd" id="1_5trh1"]
+[ext_resource type="PackedScene" uid="uid://ugcrxgbaaw57" path="res://things/phantom_camera_confiner_2d.tscn" id="2_x3qqf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuuhd"]
+size = Vector2(1827.6683, 1303.4983)
+
+[node name="camera_bounds" type="Area2D" unique_id=1785067905]
+script = ExtResource("1_5trh1")
+confiner_scene = ExtResource("2_x3qqf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008262430]
+position = Vector2(-1.4252319, 0.14996338)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_iuuhd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

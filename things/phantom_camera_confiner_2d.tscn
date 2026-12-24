@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ugcrxgbaaw57"]
+
+[ext_resource type="Script" uid="uid://spg35psoeq06" path="res://addons/pcam_confiner/phantom_camera_confiner_2d.gd" id="1_yk5en"]
+
+[node name="PhantomCameraConfiner2D" type="Node2D" unique_id=642045779]
+script = ExtResource("1_yk5en")
+metadata/_custom_type_script = "uid://spg35psoeq06"

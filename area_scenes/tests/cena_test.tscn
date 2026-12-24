@@ -47,8 +47,8 @@ texture = ExtResource("1_008rj")
 [node name="camera_bounds" parent="level1" unique_id=1705683755 instance=ExtResource("2_gew0w")]
 
 [node name="player" parent="." unique_id=1237882997 instance=ExtResource("1_ictaq")]
-position = Vector2(457.00006, -172)
-scale = Vector2(0.35882148, 0.35882148)
+position = Vector2(91, 518)
+scale = Vector2(0.5607509, 0.5607509)
 
 [node name="enemy" parent="." unique_id=1069977369 instance=ExtResource("2_008rj")]
 position = Vector2(955, 133)
@@ -64,7 +64,7 @@ scale = Vector2(0.35882148, 0.35882148)
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=831025311 node_paths=PackedStringArray("follow_target") groups=["pcam"]]
 top_level = true
-position = Vector2(457.00006, -172)
+position = Vector2(91, 518)
 script = ExtResource("5_0dlv0")
 change_follow_speed = 0.0
 follow_mode = 5
@@ -78,7 +78,7 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=232066159]
 physics_interpolation_mode = 1
 top_level = true
-position = Vector2(457.00006, -172)
+position = Vector2(91, 518)
 position_smoothing_speed = 1.0
 editor_draw_limits = true
 

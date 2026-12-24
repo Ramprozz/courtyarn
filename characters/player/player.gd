@@ -25,7 +25,8 @@ func _physics_process(_delta: float) -> void:
 	print(cur_health)
 
 func attack():
-	tesoura_anim.play()#TODO anim name
+	pass
+	#tesoura_anim.play()#TODO anim name
 
 
 

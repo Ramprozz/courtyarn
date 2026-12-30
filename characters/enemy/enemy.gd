@@ -8,6 +8,9 @@ var enemies_touching: Array[Enemy]
 
 @export var sight_distance := 1000.
 
+@export var knockback_force := 1000.
+
+
 func _physics_process(_delta: float) -> void:
 	
 	for et in enemies_touching:
@@ -43,6 +46,7 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 	var parent = area.get_parent()
 	if parent is Player:
 		parent.start_taking_damage()
+		parent.knockback_from(global_position, knockback_force, true)
 	
 	if parent is Enemy:
 		enemies_touching.append(parent)
@@ -58,5 +62,6 @@ func _on_hurtbox_area_exited(area: Area2D) -> void:
 
 func _process(_delta: float) -> void:
 	taking_damage_process()
-	if cur_health <= 0:
-		queue_free()
+
+func die():
+	queue_free()

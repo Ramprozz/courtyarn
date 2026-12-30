@@ -26,6 +26,13 @@ var invincible := false
 
 
 func _ready() -> void:
+	character_ready()
+
+func character_ready():
+	setup_health()
+
+
+func setup_health():
 	cur_health = max_health
 	if !healthbar: return
 	healthbar.max_value = max_health
@@ -55,13 +62,19 @@ func taking_damage_process():
 		invincible = true
 		await get_tree().create_timer(i_time).timeout
 		invincible = false
+	if cur_health <= 0:
+		die()
 
-func knockback_from(from: Vector2, force: float):
+func die():
+	pass
+
+func knockback_from(from: Vector2, force: float, check_if_invincible: bool = false):
 	var dir := (global_position - from).normalized()
-	knockback_dir(dir, force)
+	knockback_dir(dir, force, check_if_invincible)
+	print(dir, "huh")
 
-func knockback_dir(dir: Vector2, force: float):
-	if invincible: return
+func knockback_dir(dir: Vector2, force: float, check_if_invincible: bool = false):
+	if invincible and check_if_invincible: return
 	velocity += dir*force
 
 #func damage_all_contacted():

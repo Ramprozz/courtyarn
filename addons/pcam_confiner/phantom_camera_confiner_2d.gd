@@ -140,6 +140,7 @@ func _ready() -> void:
 	_vel = Vector2.ZERO
 	_write_proxy()
 	_snap_initial_camera()
+	_write_proxy()
 	_ok = true
 
 	if debug_log:
@@ -294,6 +295,7 @@ func _snap_initial_camera() -> void:
 	if cam == null:
 		return
 	cam.global_position = _pos
+	#_proxy.global_position = _pos
 	#print("tweenin")
 	if cam.has_method("reset_physics_interpolation"):
 		cam.reset_physics_interpolation()

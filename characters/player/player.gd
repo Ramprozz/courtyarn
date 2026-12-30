@@ -1,19 +1,31 @@
 class_name Player extends CharacterScript
 
-@export var tesoura_anim: AnimationPlayer
+
+@export_subgroup("nodes")
 @export var turn_pivot: Node2D
-@export var tesoura: Node2D
+@export var tesoura: Tesoura
+@export var shapehitbox: ShapeCast2D
 
-
-@export var knockback_force := 600
 
 var last_dir: Vector2
 var attack_direction: Vector2
 
+#@export_subgroup("tesoura_return")
+#@export var tesoura_returns: bool = true
+#@export var tesoura_return_time: float = 1.
+#var tesoura_transform: Transform2D
+
+
+func _ready() -> void:
+	#tesoura_transform = tesoura.transform
+
+	character_ready()
+
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	cur_direction = Vector2(Input.get_axis("left", "right"), Input.get_axis("up", "down"))
-	if cur_direction.length() != 0: last_dir = cur_direction.normalized()
+	if cur_direction.length() != 0:
+		last_dir = cur_direction.normalized()
 	character_movement()
 	
 	if cur_direction.x < 0:
@@ -30,14 +42,24 @@ func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("attack"):
 		attack()
+	
+	if Input.is_action_just_pressed("attack_mouse"):
+		attack(true)
+	
 	#print(cur_health)
+	
 
-func attack():
+#func return_tesoura():
+#	get_tree().create_tween().tween_property(tesoura, "transform", tesoura_transform, tesoura_return_time)
+
+func attack(mouse: bool = false):
 	
 	attack_direction = last_dir
-	print(attack_direction)
-	tesoura.look_at(tesoura.global_position + attack_direction.rotated(PI/2))
-
+	
+	if mouse:
+		attack_direction = (get_global_mouse_position() - global_position).normalized()
+	
+	tesoura.attack(attack_direction)
 	
 	#if last_dir.x > 0:
 	#	tesoura.rotation_degrees = 90
@@ -52,9 +74,9 @@ func attack():
 	#	tesoura.rotation_degrees = 180
 	#	attack_direction = Vector2.DOWN
 	
-	tesoura_anim.stop()
-	tesoura_anim.play("swipe_attack")
-	await tesoura_anim.animation_finished
+	#tesoura_anim.stop()
+	#tesoura_anim.play("swipe_attack")
+	#await tesoura_anim.animation_finished
 	#tesoura_anim.play("RESET")
 	
 	#tesoura.rotation_degrees = 0
@@ -62,17 +84,14 @@ func attack():
 
 
 
-func _on_hurtbox_area_entered(area: Area2D) -> void:
-	var parent = area.get_parent()
-	if parent is Enemy:
-		parent.knockback_dir(attack_direction, knockback_force)
-		parent.start_taking_damage()
 
-
-func _on_hurtbox_area_exited(area: Area2D) -> void:
-	var parent = area.get_parent()
-	if parent is Enemy:
-		parent.stop_taking_damage()
 
 func _process(_delta: float) -> void:
 	taking_damage_process()
+
+func die():
+	get_tree().reload_current_scene()
+
+#func _on_tesoura_animation_player_animation_finished(anim_name: StringName) -> void:
+#	if anim_name == "swipe_attack" and tesoura_returns:
+#		pass#return_tesoura()

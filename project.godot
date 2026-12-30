@@ -210,7 +210,11 @@ attack={
 "location": 0,
 "echo": false,
 "script": null
-), Object(InputEventMouseButton,
+)]
+}
+attack_mouse={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
@@ -219,14 +223,14 @@ attack={
 "shift_pressed": false,
 "ctrl_pressed": false,
 "meta_pressed": false,
-"button_mask": 1,
-"position": Vector2(113, 20),
-"global_position": Vector2(122, 68),
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
 "factor": 1.0,
 "button_index": 1,
 "canceled": false,
-"pressed": true,
-"double_click": true,
+"pressed": false,
+"double_click": false,
 "script": null
 )]
 }
@@ -237,8 +241,11 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [layer_names]
 
+2d_physics/layer_2="enemies"
 2d_physics/layer_3="player body"
-2d_physics/layer_4="hitboxes and hurtboxes"
+2d_physics/layer_4="hitboxes"
+2d_physics/layer_5="player_passthrough"
+2d_physics/layer_8="hurtboxes"
 
 [physics]
 

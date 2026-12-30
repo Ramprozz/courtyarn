@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cp4v62dy67gj7"]
+
+[ext_resource type="Script" uid="uid://cx5nv1twn1w6" path="res://objects/environmental_hazard.gd" id="1_e2jrn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_idpv6"]
+radius = 109.19379
+height = 266.44104
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2jrn"]
+radius = 97.82237
+height = 554.16547
+
+[node name="thorns" type="Area2D" unique_id=1437192856]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_e2jrn")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="." unique_id=2084561538]
+rotation = 1.7191687
+scale = Vector2(0.6682484, 0.9772799)
+shape = SubResource("CapsuleShape2D_idpv6")
+debug_color = Color(0.70196074, 0.35490593, 0, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=270321438]
+collision_layer = 16
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=778011923]
+rotation = 1.5707964
+scale = Vector2(1.0000002, 1)
+shape = SubResource("CapsuleShape2D_e2jrn")
+debug_color = Color(0, 0.5919778, 0.70196074, 0.41960785)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

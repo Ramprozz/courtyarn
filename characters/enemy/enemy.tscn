@@ -660,8 +660,9 @@ _data = {
 &"walk": SubResource("Animation_iuxou")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_exd8k"]
-size = Vector2(143, 259)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4hwx4"]
+radius = 72.5
+height = 265.0
 
 [sub_resource type="Gradient" id="Gradient_bm2dv"]
 colors = PackedColorArray(0, 0, 0, 1, 0.171875, 0.06711345, 0, 1)
@@ -678,15 +679,18 @@ gradient = SubResource("Gradient_iuxou")
 fill_from = Vector2(0.115384616, 0.15384616)
 fill_to = Vector2(0.8076923, 0.62393165)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm2dv"]
-size = Vector2(155, 261)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lhgww"]
+radius = 74.5
+height = 259.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iuxou"]
-size = Vector2(73.875, 76.25)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_32q13"]
+radius = 40.0
+height = 100.0
 
 [node name="enemy" type="CharacterBody2D" unique_id=1237882997 node_paths=PackedStringArray("pivot", "anim", "healthbar")]
 z_index = 2
 collision_layer = 2
+collision_mask = 17
 script = ExtResource("1_bm2dv")
 pivot = NodePath("pivot")
 anim = NodePath("AnimationPlayer")
@@ -762,14 +766,14 @@ position = Vector2(-37, 2)
 rest = Transform2D(1, 0, 0, 1, -37, 2)
 auto_calculate_length_and_angle = false
 length = 39.419
-bone_angle = 100.944984
+bone_angle = 100.94496
 
 [node name="right leg" type="Bone2D" parent="pivot/Skeleton2D/hip" unique_id=880518985]
 position = Vector2(20, 3)
 rest = Transform2D(1, 0, 0, 1, 20, 3)
 auto_calculate_length_and_angle = false
 length = 39.419
-bone_angle = 73.03499
+bone_angle = 73.03497
 
 [node name="torso" type="Bone2D" parent="pivot/Skeleton2D/hip" unique_id=17802470]
 position = Vector2(3, -57)
@@ -804,7 +808,7 @@ bone_angle = -99.153984
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008618576]
 position = Vector2(7.5, -10.5)
-shape = SubResource("RectangleShape2D_exd8k")
+shape = SubResource("CapsuleShape2D_4hwx4")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=2145807528]
 offset_left = -75.0
@@ -818,20 +822,20 @@ texture_progress = SubResource("GradientTexture2D_ixbpm")
 
 [node name="hitbox" type="Area2D" parent="." unique_id=148444721 groups=["hitboxes"]]
 collision_layer = 8
-collision_mask = 8
+collision_mask = 128
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=233623694]
 position = Vector2(4.5, -11.5)
-shape = SubResource("RectangleShape2D_bm2dv")
+shape = SubResource("CapsuleShape2D_lhgww")
 debug_color = Color(0.10005588, 0.70196074, 0, 0.41960785)
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1531126028]
-collision_layer = 8
+collision_layer = 128
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1460336255]
-position = Vector2(13, -13)
-shape = SubResource("RectangleShape2D_iuxou")
+position = Vector2(8, -5)
+shape = SubResource("CapsuleShape2D_32q13")
 debug_color = Color(0.70196074, 0, 0.011556242, 0.41960785)
 
 [connection signal="area_entered" from="hurtbox" to="." method="_on_hurtbox_area_entered"]

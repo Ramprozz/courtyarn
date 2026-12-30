@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cwvv577duhgay" path="res://LEVEL 1.png" id="1_j26ur"]
 [ext_resource type="PackedScene" uid="uid://cywo4wvin8vra" path="res://things/camera_bounds.tscn" id="2_nkcxm"]
+[ext_resource type="PackedScene" uid="uid://cp4v62dy67gj7" path="res://objects/thorns.tscn" id="3_nkcxm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j26ur"]
 size = Vector2(1834.8497, 157.23596)
@@ -21,10 +22,6 @@ size = Vector2(165.77087, 460.30542)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhh5x"]
 size = Vector2(165.77087, 468.10718)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_idpv6"]
-radius = 109.19379
-height = 266.44104
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_on558"]
 radius = 62.77289
 height = 210.0946
@@ -33,13 +30,21 @@ height = 210.0946
 radius = 84.58093
 height = 237.68182
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x5dtk"]
-radius = 95.15363
-height = 628.3734
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rpf03"]
 radius = 91.153564
 height = 285.65637
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eyclv"]
+radius = 90.93909
+height = 215.11902
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b6n1v"]
+radius = 71.81427
+height = 256.1372
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fyi04"]
+radius = 89.42045
+height = 542.1964
 
 [node name="level1" type="Node2D" unique_id=1015539139]
 scale = Vector2(0.8354906, 0.83314264)
@@ -82,12 +87,6 @@ position = Vector2(-839.0283, -414.09485)
 scale = Vector2(1.0000002, 1)
 shape = SubResource("RectangleShape2D_xhh5x")
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=960630057]
-position = Vector2(700.1875, -432.09888)
-rotation = 1.7191687
-scale = Vector2(0.6682484, 0.97727984)
-shape = SubResource("CapsuleShape2D_idpv6")
-
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=1127630858]
 position = Vector2(673.8556, 450.103)
 rotation = -1.8586549
@@ -100,14 +99,29 @@ rotation = -1.3614019
 scale = Vector2(1.0000004, 1)
 shape = SubResource("CapsuleShape2D_3t07l")
 
-[node name="CollisionShape2D11" type="CollisionShape2D" parent="StaticBody2D" unique_id=1534268314]
-position = Vector2(47.277637, -5.401239)
-rotation = 1.5707964
-scale = Vector2(1.0000002, 1)
-shape = SubResource("CapsuleShape2D_x5dtk")
-
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1753777462]
 position = Vector2(-669.06805, -452.50354)
 rotation = 4.5293603
 scale = Vector2(1.0000002, 1)
 shape = SubResource("CapsuleShape2D_rpf03")
+
+[node name="thorns" parent="." unique_id=1437192856 instance=ExtResource("3_nkcxm")]
+position = Vector2(700.18756, -432.0989)
+
+[node name="CollisionShape2D7" parent="thorns" index="0" unique_id=2084561538]
+shape = SubResource("CapsuleShape2D_eyclv")
+
+[node name="CollisionShape2D7" parent="thorns/StaticBody2D" parent_id_path=PackedInt32Array(1437192856, 270321438) index="0" unique_id=778011923]
+rotation = 1.7807589
+shape = SubResource("CapsuleShape2D_b6n1v")
+
+[node name="thorns2" parent="." unique_id=1986509008 instance=ExtResource("3_nkcxm")]
+position = Vector2(47.277637, -5.401239)
+
+[node name="CollisionShape2D7" parent="thorns2" index="0" unique_id=2084561538]
+rotation = 1.5707964
+scale = Vector2(1.0000002, 1)
+shape = SubResource("CapsuleShape2D_fyi04")
+
+[editable path="thorns"]
+[editable path="thorns2"]

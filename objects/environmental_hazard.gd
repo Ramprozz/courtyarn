@@ -28,6 +28,7 @@ func sting(player: Player):
 	
 	var shapecast := ShapeCast2D.new()
 	shapecast.shape = collisionshapes[0].shape
+	
 	shapecast.target_position = Vector2.ZERO
 	
 	player.knockback_from(global_position, knockback_force)

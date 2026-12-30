@@ -20,7 +20,6 @@ var forward := Vector2.UP
 
 
 func attack(dir: Vector2):
-	if is_in_cooldown: return
 	attack_direction = dir
 	look_at(global_position + attack_direction.rotated(-forward.angle()))
 	anim.stop()

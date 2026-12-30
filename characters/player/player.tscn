@@ -531,16 +531,12 @@ gradient = SubResource("Gradient_iuxou")
 fill_from = Vector2(0.115384616, 0.15384616)
 fill_to = Vector2(0.8076923, 0.62393165)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_47rfb"]
-radius = 30.0
-height = 73.8
-
-[node name="player" type="CharacterBody2D" unique_id=1237882997 node_paths=PackedStringArray("turn_pivot", "tesoura", "shapehitbox", "anim", "healthbar") groups=["Player"]]
+[node name="player" type="CharacterBody2D" unique_id=1237882997 node_paths=PackedStringArray("turn_pivot", "tesoura", "attack_buffer", "anim", "healthbar") groups=["Player"]]
 collision_layer = 4
 script = ExtResource("1_xxgcw")
 turn_pivot = NodePath("turn_pivot")
 tesoura = NodePath("tesoura")
-shapehitbox = NodePath("ShapeCast2D")
+attack_buffer = NodePath("attack_buffer")
 anim = NodePath("AnimationPlayer")
 healthbar = NodePath("CanvasLayer/TextureProgressBar")
 
@@ -674,7 +670,6 @@ region_enabled = true
 region_rect = Rect2(0, 278.3215, 435, 280.6785)
 
 [node name="hitbox" type="Area2D" parent="." unique_id=619572332]
-visible = false
 z_index = 2
 collision_layer = 8
 collision_mask = 128
@@ -682,7 +677,6 @@ collision_mask = 128
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=2079631971]
 position = Vector2(1, 5)
 shape = SubResource("CircleShape2D_xxgcw")
-disabled = true
 debug_color = Color(0.087985754, 0.70196074, 0, 0.41960785)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2143731422]
@@ -697,14 +691,6 @@ nine_patch_stretch = true
 texture_under = SubResource("GradientTexture2D_xxgcw")
 texture_progress = SubResource("GradientTexture2D_exd8k")
 
-[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1159970490]
-z_index = 2
-shape = SubResource("CapsuleShape2D_47rfb")
-target_position = Vector2(0, 0)
-collision_mask = 8
-collide_with_areas = true
-collide_with_bodies = false
-
 [node name="attack_buffer" type="Timer" parent="." unique_id=1089841938]
-wait_time = 0.2
+wait_time = 0.3
 one_shot = true

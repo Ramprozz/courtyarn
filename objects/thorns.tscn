@@ -30,5 +30,7 @@ scale = Vector2(1.0000002, 1)
 shape = SubResource("CapsuleShape2D_e2jrn")
 debug_color = Color(0, 0.5919778, 0.70196074, 0.41960785)
 
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1891733246]
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

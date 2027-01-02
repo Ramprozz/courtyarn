@@ -10,10 +10,12 @@ height = 266.44104
 radius = 97.82237
 height = 554.16547
 
-[node name="thorns" type="Area2D" unique_id=1437192856]
-collision_layer = 8
+[node name="thorns" type="Area2D" unique_id=1437192856 node_paths=PackedStringArray("collisionshapes", "shapecastTemplate")]
+collision_layer = 128
 collision_mask = 8
 script = ExtResource("1_e2jrn")
+collisionshapes = [NodePath("CollisionShape2D7")]
+shapecastTemplate = NodePath("ShapeCast2D")
 
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="." unique_id=2084561538]
 rotation = 1.7191687
@@ -30,7 +32,12 @@ scale = Vector2(1.0000002, 1)
 shape = SubResource("CapsuleShape2D_e2jrn")
 debug_color = Color(0, 0.5919778, 0.70196074, 0.41960785)
 
-[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1891733246]
+[node name="ShapeCast2D" type="ShapeCast2D" parent="." unique_id=1286017730]
+enabled = false
+target_position = Vector2(0, 0)
+collision_mask = 8
+collide_with_areas = true
+collide_with_bodies = false
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

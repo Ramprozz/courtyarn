@@ -22,4 +22,4 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body is Player:
 		deactivate_confiner()
-		print("TRIED TO DEACTIVATE")
+		#print("TRIED TO DEACTIVATE")

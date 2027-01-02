@@ -53,7 +53,7 @@ func _physics_process(_delta: float) -> void:
 				or Input.is_action_just_pressed("attack_mouse"):
 			attack_buffer.start()
 	
-	print(attack_buffer.time_left)
+	#print(attack_buffer.time_left)
 	
 	
 	#print(cur_health)

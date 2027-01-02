@@ -1508,10 +1508,11 @@ func get_follow_mode() -> int:
 
 ## Assigns a new [Node2D] as the [member follow_target].
 func set_follow_target(value: Node2D) -> void:
-	print("setfollow twween")
+	#print("setfollow twween")
+	##TODO shit
 	if is_inside_tree():
 		await get_tree().create_tween().tween_property(self, "follow_offset", value.global_position-global_position, change_follow_speed).finished
-	print("setfollow twweennnnnnnnnnnnnnn")
+	#print("setfollow twweennnnnnnnnnnnnnn")
 	if follow_mode == FollowMode.NONE or follow_mode == FollowMode.GROUP: return
 	if follow_target == value: return
 	follow_target = value
